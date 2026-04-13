@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartas 3D - Conteúdo Protegido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #6A1B9A;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .circulo {
+            width: 400px;
+            height: 400px;
+            background-color: #ffba3b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            perspective: 1500px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .carta {
+            width: 120px;
+            height: 170px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centraliza verticalmente */
+            align-items: center;     /* Centraliza horizontalmente */
+            padding: 15px;           /* Espaço de segurança interno */
+            box-sizing: border-box;  /* Garante que o padding não aumente a carta */
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            
+            /* Impede que o texto saia da borda */
+            overflow: hidden; 
+            
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            will-change: transform, opacity;
+        }
+
+        /* Títulos */
+        .carta h3 {
+            opacity: 0;
+            margin: 0 0 5px 0;
+            font-size: 8px; /* Reduzido para garantir encaixe */
+            color: #6A1B9A;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.4s ease;
+            width: 100%;
+        }
+
+        /* Parágrafos */
+        .carta p {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            margin: 0;
+            color: #1a1a1a; 
+            font-size: 9px; /* Tamanho ideal para o scale(2) */
+            line-height: 1.4;
+            font-weight: 400;
+            transform: translateZ(1px);
+            width: 100%;
+            word-wrap: break-word; /* Força a quebra de palavras se necessário */
+        }
+
+        /* --- ESTADOS INICIAIS --- */
+        .c1 { transform: rotateX(45deg) rotateZ(20deg) translateZ(-60px) scale(1.4); opacity: 0.5; z-index: 1; }
+        .c2 { transform: rotateX(45deg) rotateZ(20deg) translateZ(0px) scale(1.4); opacity: 0.8; z-index: 2; }
+        .c3 { transform: rotateX(45deg) rotateZ(20deg) translateZ(60px) scale(1.4); opacity: 1; z-index: 3; }
+
+        /* --- ESTADO HOVER --- */
+        .circulo:hover .carta {
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            opacity: 1;
+        }
+
+        .circulo:hover .carta p, 
+        .circulo:hover .carta h3 {
+            opacity: 1;
+        }
+
+        .circulo:hover .c1 { transform: translateX(-320px) rotateX(0deg) rotateZ(0deg) translateZ(100px) scale(2); }
+        .circulo:hover .c2 { transform: translateX(0px) rotateX(0deg) rotateZ(0deg) translateZ(150px) scale(2.3); }
+        .circulo:hover .c3 { transform: translateX(320px) rotateX(0deg) rotateZ(0deg) translateZ(100px) scale(2); }
+    </style>
+</head>
+<body>
+
+    <div class="circulo">
+        <div class="carta c1">
+            <h3>Narrativa</h3>
+            <p>Jogos como <strong>The Last of Us</strong> entregam roteiros tão profundos quanto o cinema moderno.</p>
+        </div>
+
+        <div class="carta c2">
+            <h3>Legado</h3>
+            <p>O design de <strong>Elden Ring</strong> redefiniu a exploração, unindo mistério e liberdade total.</p>
+        </div>
+
+        <div class="carta c3">
+            <h3>Imersão</h3>
+            <p>A tecnologia <strong>Ray Tracing</strong> simula a luz real, borrando a linha entre digital e realidade.</p>
+        </div>
+    </div>
+
+</body>
+</html>
